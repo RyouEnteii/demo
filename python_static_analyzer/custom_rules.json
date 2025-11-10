@@ -14,10 +14,122 @@
     "severity": "high"
   },
   {
-    "id": "R010",
+    "id": "R003",
+    "type": "Bảo mật",
+    "message": "Sử dụng os.popen hoặc os.popen* không an toàn. Hãy dùng module 'subprocess'.",
+    "pattern": "\\bos\\.popen\\d*\\s*\\(",
+    "severity": "high"
+  },
+  {
+    "id": "R005",
+    "type": "Bảo mật",
+    "message": "Hard-coded IP hoặc Hostname. Cân nhắc lưu trữ trong cấu hình hoặc biến môi trường.",
+    "pattern": "[\"'](?:127\\.0\\.0\\.1|localhost)[:]?(?:\\d+)?[\"']",
+    "severity": "medium"
+  },
+  {
+    "id": "R006",
     "type": "Style/Quy ước",
     "message": "Sử dụng import * không rõ ràng.",
     "pattern": "from\\s+\\w+\\s+import\\s+\\*",
     "severity": "low"
+  },
+  {
+    "id": "R007",
+    "type": "Style/Quy ước",
+    "message": "So sánh trực tiếp với '== True' hoặc '== False' là không cần thiết. Hãy dùng 'if x:' hoặc 'if not x:'.",
+    "pattern": "\\s*(?:==|!=)\\s*(?:True|False)\\b",
+    "severity": "low"
+  },
+  {
+    "id": "R008",
+    "type": "Style/Quy ước",
+    "message": "Không nên dùng Hungarian Notation (ví dụ: strName, lstUsers). Hãy dùng tên biến mô tả và theo quy ước PEP-8.",
+    "pattern": "\\b(?:str|int|bln|flt|lst|dct|obj)[A-Z]\\w*\\b",
+    "severity": "low"
+  },
+  {
+    "id": "R009",
+    "type": "Lỗi Logic",
+    "message": "Bare except: statement; nên bắt các ngoại lệ cụ thể (except Exception:) thay vì bắt tất cả.",
+    "pattern": "\\bexcept\\s*:\\s*$",
+    "severity": "medium"
+  },
+  {
+    "id": "R010",
+    "type": "Hiệu năng/Độ tin cậy",
+    "message": "Thực hiện tác vụ tốn kém (kết nối DB/gọi API) ở cấp độ module. Cân nhắc lazy-load (gọi trong hàm).",
+    "pattern": "^[ \\t]*(?:db_conn|session|requests)\\s*=\\s*\\S+\\.\\s*(?:connect|get|query)\\b",
+    "severity": "high"
+  },
+  {
+    "id": "R011",
+    "type": "Cấu trúc/Thiết kế",
+    "message": "Vi phạm Law of Demeter: Truy cập thuộc tính/phương thức lồng nhau quá sâu (dùng >= 3 dấu chấm).",
+    "pattern": "\\b\\w+\\.\\w+\\.\\w+\\.\\w+\\b",
+    "severity": "medium"
+  },
+  {
+    "id": "R013",
+    "type": "Cấu trúc/Quy ước",
+    "message": "Hàm get/set đơn giản (Getter/Setter) thường không cần thiết trong Python. Hãy cân nhắc dùng @property.",
+    "pattern": "\\bdef\\s+(?:get|set)_?[A-Z]\\w*\\s*\\(",
+    "severity": "low"
+  },
+  {
+    "id": "R014",
+    "type": "Lỗi Logic",
+    "message": "Hàm được định nghĩa không có lệnh return rõ ràng (có thể trả về None).",
+    "pattern": "^\\s*def\\s+\\w+\\s*\\(.*\\):\\s*(?!.*return)",
+    "severity": "high"
+  },
+  {
+    "id": "R015",
+    "type": "Lỗi Logic",
+    "message": "Sử dụng 'def' thay vì 'class' khi định nghĩa một lớp.",
+    "pattern": "\\bdef\\s+[A-Z]\\w+\\s*\\(object\\):",
+    "severity": "high"
+  },
+  {
+    "id": "R016",
+    "type": "Cấu trúc/Thiết kế",
+    "message": "Chuỗi if/elif dài (>= 5 nhánh) làm giảm khả năng đọc và bảo trì. Hãy cân nhắc dùng Strategy Pattern hoặc Dictionary Mapping.",
+    "pattern": "(?:elif[^\\n]*\\n?){4,}\\s*elif",
+    "severity": "medium"
+  },
+  {
+    "id": "R017",
+    "type": "Lỗi Logic",
+    "message": "Ghi đè giá trị của True/False/None (có thể gây ra lỗi tinh vi nếu có import *).",
+    "pattern": "(?:False|True|None)\\s*=\\s*\\S",
+    "severity": "high"
+  },
+  {
+    "id": "R018",
+    "type": "Style/Quy ước",
+    "message": "Ngoặc đơn thừa xung quanh điều kiện trong 'if' statement (ví dụ: if (a > b):). Hãy bỏ chúng.",
+    "pattern": "\\bif\\s*\\([^=,)]+\\):",
+    "severity": "low"
+  },
+  {
+    "id": "R019",
+    "type": "Cấu trúc/Thiết kế",
+    "message": "Phát hiện List/Dict Comprehensions lồng nhau. Hãy cân nhắc tách thành các hàm riêng biệt để tăng khả năng đọc.",
+    "pattern": "\\[.*?\\(.*?\\)\\]",
+    "severity": "medium"
+  },
+  {
+    "id": "R020",
+    "type": "Cấu trúc/Quy ước",
+    "message": "Lạm dụng tiền tố __ (double underscore) cho thuộc tính/phương thức. Hãy cân nhắc dùng _ (single underscore) cho thuộc tính nội bộ.",
+    "pattern": "\\b__\\w+",
+    "severity": "low"
+  },
+  {
+    "id": "R021",
+    "type": "Lỗi Logic/Bảo mật",
+    "message": "Khai báo biến toàn cục (global) có thể thay đổi (None, [], {}) ở cấp độ module. Có nguy cơ rò rỉ dữ liệu hoặc lỗi side-effect.",
+    "pattern": "^\\s*(?:obj|dct|gvars)\\w*\\s*=\\s*(?:None|\\[\\]|\\{\\})",
+    "severity": "high"
   }
 ]
