@@ -1,0 +1,16 @@
+{
+  "issues": [
+    {
+      "type": "Lỗi Logic",
+      "lineno": 3,
+      "msg": "Function 'add_to_list' has mutable default argument.",
+      "severity": "high",
+      "rule_id": null,
+      "file": "Trang_13_chap2.py"
+    }
+  ],
+  "summary": {
+    "Lỗi Logic": 1,
+    "total": 1
+  }
+}

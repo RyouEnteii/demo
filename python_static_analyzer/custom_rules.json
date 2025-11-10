@@ -1,0 +1,23 @@
+[
+  {
+    "id": "R001",
+    "type": "Bảo mật",
+    "message": "Sử dụng eval() có thể dẫn tới RCE.",
+    "pattern": "\\beval\\s*\\(",
+    "severity": "high"
+  },
+  {
+    "id": "R002",
+    "type": "Bảo mật",
+    "message": "Gọi os.system — kiểm tra input để tránh command injection.",
+    "pattern": "os\\.system\\s*\\(",
+    "severity": "high"
+  },
+  {
+    "id": "R010",
+    "type": "Style/Quy ước",
+    "message": "Sử dụng import * không rõ ràng.",
+    "pattern": "from\\s+\\w+\\s+import\\s+\\*",
+    "severity": "low"
+  }
+]
